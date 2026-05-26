@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scratch Sushi Kaarten - Vissen Vangen!</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-section">
+      <div class="logo-icon">S</div>
+      <div>
+        <h1>Scratch <span>Sushi Kaarten</span></h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="btn-nederlands">
+        🌐 Scratch naar Nederlands
+      </button>
+      <a href="https://scratch.mit.edu/projects/editor/" target="_blank" class="btn btn-primary" id="btn-scratch-editor">
+        🚀 Open Scratch Editor
+      </a>
+      <div class="progress-container">
+        <div class="progress-header">
+          <span>Je Voortgang</span>
+          <span id="progress-percentage">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Main Content Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Stappenplan</div>
+      <ul class="step-list" id="step-navigation">
+        <li class="step-item active" data-step="1">
+          <div class="step-num">1</div>
+          <div class="step-title">Inleiding</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="2">
+          <div class="step-num">2</div>
+          <div class="step-title">Beginnen</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="3">
+          <div class="step-num">3</div>
+          <div class="step-title">Blokken Toevoegen</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="4">
+          <div class="step-num">4</div>
+          <div class="step-title">De Scène Instellen</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="5">
+          <div class="step-num">5</div>
+          <div class="step-title">Dingen Verplaatsen</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="6">
+          <div class="step-num">6</div>
+          <div class="step-title">Alle Sprites</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="7">
+          <div class="step-num">7</div>
+          <div class="step-title">Zwemmende Vis</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="8">
+          <div class="step-num">8</div>
+          <div class="step-title">Vissen Vangen!</div>
+          <div class="step-check-indicator"></div>
+        </li>
+        <li class="step-item" data-step="9">
+          <div class="step-num">9</div>
+          <div class="step-title">Score &amp; Uitdaging</div>
+          <div class="step-check-indicator"></div>
+        </li>
+      </ul>
+
+      <!-- Interactive Block Translator Widget inside Sidebar -->
+      <div class="dictionary-widget">
+        <div class="dictionary-header">
+          <h3>🔍 Blokken-Helper</h3>
+        </div>
+        <div class="search-input-wrapper">
+          <input type="text" id="dict-search" class="search-input" placeholder="Zoek op Engels of Nederlands...">
+        </div>
+        <div class="dict-results" id="dict-results-container">
+          <!-- Dynamically filled by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- STAP 1: Inleiding -->
+      <div class="step-content-pane active" id="step-pane-1">
+        <div class="step-header">
+          <div class="step-tag">Stap 1</div>
+          <h2>Inleiding</h2>
+        </div>
+        <p class="step-intro">
+          Welkom bij de Scratch Sushi Kaarten! Deze kaarten helpen je om stap voor stap te leren programmeren. We gaan vandaag een super leuk onderwaterspel maken waarin jij een hongerige haai bestuurt die vissen moet vangen.
+        </p>
+        
+        <div class="columns">
+          <div class="instruction-section">
+            <h3>Wat ga je leren?</h3>
+            <ul class="instruction-text" style="padding-left: 20px; margin-bottom: 20px;">
+              <li>Hoe je Scratch-codeblokken toevoegt en verwijdert.</li>
+              <li>Hoe je sprites (karakters) bestuurt met de pijltjestoetsen.</li>
+              <li>Werken met coördinaten (x, y) op het speelveld.</li>
+              <li>Het uiterlijk en de achtergronden van je spel veranderen.</li>
+              <li>Herhalingslussen (`herhaal`) gebruiken om code eeuwig uit te voeren.</li>
+              <li>Botsingen detecteren (`raak ik...?`) en variabelen gebruiken voor de score.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sprite-visual">
+              <span class="shark-illustration">🦈</span>
+              <span class="fish-illustration">🐟</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s1-1">
+            <span class="checklist-label">Ik weet wat ik ga maken (een spel met een haai en vissen).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s1-2">
+            <span class="checklist-label">Ik heb Scratch geopend in mijn browser (klik op de knop bovenaan!).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s1-3">
+            <span class="checklist-label">Ik heb Scratch op Nederlands ingesteld (klik op "Scratch naar Nederlands" voor hulp).</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 2: Beginnen -->
+      <div class="step-content-pane" id="step-pane-2">
+        <div class="step-header">
+          <div class="step-tag">Stap 2</div>
+          <h2>Beginnen</h2>
+        </div>
+        <p class="step-intro">
+          Wanneer je Scratch opent, zie je de editor. Laten we eerst de interface verkennen en onze allereerste code schrijven voor de Scratch-kat!
+        </p>
+
+        <div class="instruction-section">
+          <h3>De Scratch Interface</h3>
+          <p class="instruction-text">
+            Er zijn vier belangrijke gebieden die je moet onthouden:
+          </p>
+          <ul class="instruction-text" style="padding-left: 20px; margin-bottom: 20px;">
+            <li><strong>Het speelveld (Stage):</strong> Rechtsboven. Hier wordt je spel uitgevoerd en zie je jouw sprites bewegen.</li>
+            <li><strong>De sprite lijst:</strong> Rechtsonder. Hier zie je alle sprites in je spel (zoals de kat).</li>
+            <li><strong>Het codeblokken palet:</strong> Helemaal links. Hier staan alle gekleurde blokken waarmee je codeert.</li>
+            <li><strong>Het huidige sprite paneel (Script Area):</strong> In het midden. Hier sleep je de blokken naartoe om code te bouwen.</li>
+          </ul>
+        </div>
+
+        <div class="instruction-section">
+          <h3>Tijd om te programmeren!</h3>
+          <p class="instruction-text">
+            Zorg dat de Scratch-kat geselecteerd is in de spritelijst. Sleep de volgende twee blokken naar het middelste paneel en klik ze aan elkaar vast:
+          </p>
+          
+          <div class="scratch-blocks-container">
+            <!-- block 1 -->
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer op 
+              <svg class="scratch-flag-icon" viewBox="0 0 24 24" fill="#5cb85c" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M4 2v20h2v-8h10l1 2h7v-10h-8l-1-2h-11z"/></svg> 
+              wordt geklikt
+            </div>
+            <!-- block 2 -->
+            <div class="scratch-block scratch-looks">
+              zeg <span class="scratch-input scratch-input-text">Hallo!</span> <span class="scratch-input">2</span> sec.
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box alert-success">
+          <strong>💡 Tip</strong>
+          Klik op de <strong>groene vlag</strong> boven het speelveld om je code uit te voeren. De kat zal nu "Hallo!" zeggen!
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s2-1">
+            <span class="checklist-label">Ik heb de Scratch-kat geselecteerd in de spritelijst.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s2-2">
+            <span class="checklist-label">Ik heb het gele "wanneer op groene vlag wordt geklikt"-blok gevonden in Gebeurtenissen.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s2-3">
+            <span class="checklist-label">Ik heb het paarse "zeg Hallo! 2 sec."-blok aan het startblok vastgeklikt.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s2-4">
+            <span class="checklist-label">Ik heb op de groene vlag geklikt en de kat zegt nu inderdaad "Hallo!".</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 3: Blokken Toevoegen & Verwijderen -->
+      <div class="step-content-pane" id="step-pane-3">
+        <div class="step-header">
+          <div class="step-tag">Stap 3</div>
+          <h2>Toevoegen en verwijderen van codeblokken</h2>
+        </div>
+        <p class="step-intro">
+          Je hebt je eerste script gebouwd! Nu gaan we kijken hoe we blokken kunnen verwijderen en hoe we de kat in een cirkel kunnen laten lopen.
+        </p>
+
+        <div class="instruction-section">
+          <h3>Hoe werkt het verplaatsen en verwijderen?</h3>
+          <p class="instruction-text">
+            - <strong>Verwijderen:</strong> Sleep een codeblok gewoon terug naar het codeblokken palet aan de linkerkant om het weg te gooien.<br>
+            - <strong>Splitsen:</strong> Als je een blok uit het midden van een stapel trekt, neem je ook alle blokken mee die eronder hangen. Koppel ze eerst los!<br>
+            - <strong>Ongerust?</strong> Per ongeluk iets verwijderd? Klik met de rechtermuisknop in het codeveld en kies <strong>Ongedaan maken</strong>.
+          </p>
+        </div>
+
+        <div class="instruction-section">
+          <h3>Opdracht: Laat de kat een cirkel lopen</h3>
+          <p class="instruction-text">
+            Verwijder het paarse "zeg Hallo!" blok. Sleep nu de volgende blauwe blokken uit de categorie <strong>Beweging</strong> eronder:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer op 
+              <svg class="scratch-flag-icon" viewBox="0 0 24 24" fill="#5cb85c" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M4 2v20h2v-8h10l1 2h7v-10h-8l-1-2h-11z"/></svg> 
+              wordt geklikt
+            </div>
+            <div class="scratch-block scratch-motion">
+              neem <span class="scratch-input">10</span> stappen
+            </div>
+            <div class="scratch-block scratch-motion">
+              draai ↻ <span class="scratch-input">15</span> graden
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <strong>💡 Hoe werkt draaien?</strong>
+          Het `draai 15 graden` blok laat de sprite een klein stukje draaien. Als je er 24 keer op klikt, maakt de kat een volledige cirkel (360 graden)! Probeer het getal `15` maar eens te veranderen in een ander getal door erop te klikken.
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s3-1">
+            <span class="checklist-label">Ik heb het "zeg Hallo!" blok verwijderd door het naar links te slepen.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s3-2">
+            <span class="checklist-label">Ik heb het blauwe blok "neem 10 stappen" vastgeklikt.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s3-3">
+            <span class="checklist-label">Ik heb het blauwe blok "draai 15 graden" onderaan vastgeklikt.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s3-4">
+            <span class="checklist-label">Ik heb een paar keer op de groene vlag geklikt en zie dat de kat in een bochtje loopt.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 4: De Scène Instellen -->
+      <div class="step-content-pane" id="step-pane-4">
+        <div class="step-header">
+          <div class="step-tag">Stap 4</div>
+          <h2>Het instellen van de scène</h2>
+        </div>
+        <p class="step-intro">
+          Nu we weten hoe we codeblokken moeten gebruiken, is het tijd om het echte spel te starten. We gaan de kat veranderen in een haai en het witte speelveld omtoveren tot een prachtige onderwaterwereld!
+        </p>
+
+        <div class="instruction-section">
+          <h3>1. Achtergrond kiezen</h3>
+          <p class="instruction-text">
+            Klik helemaal rechtsonder op de knop <strong>Kies een achtergrond</strong> (het icoontje met de afbeelding). Zoek in de bibliotheek naar een mooie onderwaterachtergrond (bijvoorbeeld <em>Underwater 1</em> of <em>Underwater 2</em>) en klik erop.
+          </p>
+        </div>
+
+        <div class="instruction-section">
+          <h3>2. De kat veranderen in een haai</h3>
+          <p class="instruction-text">
+            Een kat hoort natuurlijk niet thuis onder water! Laten we hem veranderen in een haai:
+          </p>
+          <ol class="instruction-text" style="padding-left: 20px; margin-bottom: 16px;">
+            <li>Selecteer de kat-sprite en klik linksboven op de tab <strong>Uiterlijken</strong> (naast de tab Code).</li>
+            <li>Klik linksonder op het blauwe icoontje <strong>Kies een uiterlijk</strong> (het kattenkopje met een plus).</li>
+            <li>Zoek naar <strong>Shark</strong> en kies je favoriete haai uit de lijst.</li>
+            <li>Selecteer nu de oude twee uiterlijken van de kat in het linkerkolommetje en klik op het <strong>vuilnisbakje (x)</strong> om ze te verwijderen. Nu heb je alleen nog de haai!</li>
+          </ol>
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s4-1">
+            <span class="checklist-label">Ik heb een onderwaterachtergrond geselecteerd voor mijn speelveld.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s4-2">
+            <span class="checklist-label">Ik ben naar de tab "Uiterlijken" gegaan.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s4-3">
+            <span class="checklist-label">Ik heb de "Shark" (haai) toegevoegd als nieuw uiterlijk.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s4-4">
+            <span class="checklist-label">Ik heb de oude kattenuiterlijken verwijderd, zodat ik nu een echte haai-sprite heb.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 5: Dingen Verplaatsen (Besturing) -->
+      <div class="step-content-pane" id="step-pane-5">
+        <div class="step-header">
+          <div class="step-tag">Stap 5</div>
+          <h2>Dingen verplaatsen</h2>
+        </div>
+        <p class="step-intro">
+          Het zou natuurlijk veel leuker zijn als we de haai zelf kunnen besturen met de pijltjestoetsen! Laten we dat nu programmeren.
+        </p>
+
+        <div class="instruction-section">
+          <h3>1. Verwijder de oude code</h3>
+          <p class="instruction-text">
+            Klik op de tab <strong>Code</strong>. Sleep alle code die er nu staat van de haai weg om met een schone lei te beginnen.
+          </p>
+        </div>
+
+        <div class="instruction-section">
+          <h3>2. De haai naar links en rechts laten bewegen</h3>
+          <p class="instruction-text">
+            We gebruiken hiervoor het blok `wanneer spatiebalk is ingedrukt`. Klik op het pijltje naast <em>spatiebalk</em> en kies de juiste pijltjestoetsen. Bouw deze code na voor links en rechts:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer <span class="scratch-select">pijltje links</span> is ingedrukt
+            </div>
+            <div class="scratch-block scratch-motion" style="margin-bottom: 12px;">
+              neem <span class="scratch-input">-10</span> stappen
+            </div>
+
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer <span class="scratch-select">pijltje rechts</span> is ingedrukt
+            </div>
+            <div class="scratch-block scratch-motion">
+              neem <span class="scratch-input">10</span> stappen
+            </div>
+          </div>
+          
+          <div class="alert-box alert-warning">
+            <strong>⚠️ Let op!</strong>
+            Bij `pijltje links` typ je een <strong>min-teken</strong> voor de 10: <strong>-10</strong>. Dit betekent dat de haai 10 stappen achteruit loopt!
+          </div>
+        </div>
+
+        <div class="instruction-section">
+          <h3>3. De haai omhoog en omlaag laten bewegen</h3>
+          <p class="instruction-text">
+            In Scratch is er geen blok om direct "stappen omhoog of omlaag" te zetten. Hiervoor gebruiken we de <strong>y-as</strong> (de verticale as). Bouw deze code eronder:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer <span class="scratch-select">pijltje omhoog</span> is ingedrukt
+            </div>
+            <div class="scratch-block scratch-motion" style="margin-bottom: 12px;">
+              verander y met <span class="scratch-input">10</span>
+            </div>
+
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer <span class="scratch-select">pijltje omlaag</span> is ingedrukt
+            </div>
+            <div class="scratch-block scratch-motion">
+              verander y met <span class="scratch-input">-10</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <strong>📈 Hoe werken coördinaten?</strong>
+          Het speelveld is verdeeld in een raster:<br>
+          - De <strong>x-as</strong> loopt van links (-240) naar rechts (+240).<br>
+          - De <strong>y-as</strong> loopt van onderen (-180) naar boven (+180).<br>
+          Door <strong>y</strong> te veranderen met 10 gaat de haai omhoog, met -10 gaat hij omlaag!
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s5-1">
+            <span class="checklist-label">Ik heb alle oude code van de haai verwijderd.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s5-2">
+            <span class="checklist-label">Ik heb de besturing voor links (-10 stappen) en rechts (10 stappen) gemaakt.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s5-3">
+            <span class="checklist-label">Ik heb de besturing voor omhoog (verander y met 10) en omlaag (verander y met -10) gemaakt.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s5-4">
+            <span class="checklist-label">Ik kan de haai nu met alle vier de pijltjestoetsen over het hele scherm sturen!</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 6: Alle Sprites -->
+      <div class="step-content-pane" id="step-pane-6">
+        <div class="step-header">
+          <div class="step-tag">Stap 6</div>
+          <h2>Alle sprites &amp; het spel herstarten</h2>
+        </div>
+        <p class="step-intro">
+          Je kunt nu met de haai rondzwemmen. Maar wat gebeurt er als je het spel opnieuw opstart? De haai blijft op zijn oude plek staan. Laten we zorgen dat de haai altijd in het midden begint en een vis toevoegen om te vangen!
+        </p>
+
+        <div class="instruction-section">
+          <h3>1. Beginpositie voor de haai programmeren</h3>
+          <p class="instruction-text">
+            We willen dat de haai bij de start van het spel naar het exacte midden van het scherm gaat (coördinaten x: 0, y: 0). Voeg deze nieuwe stapel code toe aan je haai:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer op 
+              <svg class="scratch-flag-icon" viewBox="0 0 24 24" fill="#5cb85c" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M4 2v20h2v-8h10l1 2h7v-10h-8l-1-2h-11z"/></svg> 
+              wordt geklikt
+            </div>
+            <div class="scratch-block scratch-motion">
+              ga naar x: <span class="scratch-input">0</span> y: <span class="scratch-input">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="instruction-section">
+          <h3>2. Een vis toevoegen</h3>
+          <p class="instruction-text">
+            We hebben een prooi nodig voor onze haai!
+          </p>
+          <ol class="instruction-text" style="padding-left: 20px; margin-bottom: 16px;">
+            <li>Klik rechtsonder op de knop <strong>Kies een sprite</strong> (het kattenkopje).</li>
+            <li>Zoek naar <strong>Fish</strong> en voeg de vis toe.</li>
+            <li>De vis is waarschijnlijk een beetje groot. Verander het getal bij <strong>Grootte</strong> (net boven de spritelijst) van `100` naar bijvoorbeeld `60` of `50` om hem kleiner te maken. Dit maakt het spel leuker!</li>
+          </ol>
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s6-1">
+            <span class="checklist-label">Ik heb het start-script gemaakt zodat de haai start op positie (x:0, y:0).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s6-2">
+            <span class="checklist-label">Ik heb de "Fish" (vis) sprite toegevoegd aan mijn spel.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s6-3">
+            <span class="checklist-label">Ik heb de vis kleiner gemaakt (Grootte aangepast naar bijvoorbeeld 50 of 60).</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 7: Zwemmende Vis & Richting -->
+      <div class="step-content-pane" id="step-pane-7">
+        <div class="step-header">
+          <div class="step-tag">Stap 7</div>
+          <h2>De haai omdraaien &amp; de vis laten zwemmen</h2>
+        </div>
+        <p class="step-intro">
+          Als je nu met de haai naar links zwemt met de pijltjestoetsen, zwemt hij achteruit. Dat ziet er gek uit! Laten we dat oplossen, en daarna de vis helemaal zelfstandig laten zwemmen.
+        </p>
+
+        <div class="instruction-section">
+          <h3>1. De haai laten omdraaien</h3>
+          <p class="instruction-text">
+            We veranderen de besturing van de haai zodat hij echt de juiste kant op draait. Pas de code van de haai aan:<br>
+            - Voeg `richt naar -90` toe aan het linkerpijltje en verander de stappen naar `10` stappen (niet meer -10!).<br>
+            - Voeg `richt naar 90` toe aan het rechterpijltje.<br>
+            - Voeg het blok `maak draaistijl links-rechts` toe aan het start-script, anders zwemt de haai ondersteboven!
+          </p>
+
+          <div class="columns">
+            <div>
+              <p class="instruction-text"><strong>Aangepaste startcode haai:</strong></p>
+              <div class="scratch-blocks-container">
+                <div class="scratch-block scratch-events scratch-hat">
+                  wanneer op 
+                  <svg class="scratch-flag-icon" viewBox="0 0 24 24" fill="#5cb85c" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M4 2v20h2v-8h10l1 2h7v-10h-8l-1-2h-11z"/></svg> 
+                  wordt geklikt
+                </div>
+                <div class="scratch-block scratch-motion">
+                  maak draaistijl <span class="scratch-select">links-rechts</span>
+                </div>
+                <div class="scratch-block scratch-motion">
+                  ga naar x: <span class="scratch-input">0</span> y: <span class="scratch-input">0</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="instruction-text"><strong>Aangepaste besturingscode haai:</strong></p>
+              <div class="scratch-blocks-container">
+                <div class="scratch-block scratch-events scratch-hat">
+                  wanneer <span class="scratch-select">pijltje links</span> is ingedrukt
+                </div>
+                <div class="scratch-block scratch-motion">
+                  richt naar <span class="scratch-input">-90</span>
+                </div>
+                <div class="scratch-block scratch-motion" style="margin-bottom: 12px;">
+                  neem <span class="scratch-input">10</span> stappen
+                </div>
+
+                <div class="scratch-block scratch-events scratch-hat">
+                  wanneer <span class="scratch-select">pijltje rechts</span> is ingedrukt
+                </div>
+                <div class="scratch-block scratch-motion">
+                  richt naar <span class="scratch-input">90</span>
+                </div>
+                <div class="scratch-block scratch-motion">
+                  neem <span class="scratch-input">10</span> stappen
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="instruction-section">
+          <h3>2. De vis zelfstandig laten zwemmen</h3>
+          <p class="instruction-text">
+            <strong>Klik eerst op de vis-sprite in de spritelijst!</strong> We willen dat de vis de hele tijd beweegt, een beetje draait, langzamer gaat (wachten) en omdraait als hij de rand raakt. We gebruiken daarvoor ook een `willekeurig getal` zodat de vis niet te voorspelbaar zwemt:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer op 
+              <svg class="scratch-flag-icon" viewBox="0 0 24 24" fill="#5cb85c" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M4 2v20h2v-8h10l1 2h7v-10h-8l-1-2h-11z"/></svg> 
+              wordt geklikt
+            </div>
+            <div class="scratch-block scratch-motion">
+              maak draaistijl <span class="scratch-select">links-rechts</span>
+            </div>
+            
+            <!-- C-loop herhaal -->
+            <div class="scratch-c-block scratch-control">
+              <div class="scratch-c-top">herhaal</div>
+              <div class="scratch-c-body">
+                <div class="scratch-block scratch-motion">
+                  neem <span class="scratch-input">10</span> stappen
+                </div>
+                <div class="scratch-block scratch-motion">
+                  draai ↻ <span class="scratch-reporter scratch-operators">willekeurig getal tussen <span class="scratch-input">1</span> en <span class="scratch-input">10</span></span> graden
+                </div>
+                <div class="scratch-block scratch-control">
+                  wacht <span class="scratch-input">0.5</span> sec.
+                </div>
+                <div class="scratch-block scratch-motion">
+                  keer om aan de rand
+                </div>
+              </div>
+              <div class="scratch-c-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s7-1">
+            <span class="checklist-label">Ik heb het "maak draaistijl links-rechts"-blok toegevoegd aan de startcode van de haai.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s7-2">
+            <span class="checklist-label">Ik heb de besturing van de haai aangepast met "richt naar" (richting -90 en 90) en 10 stappen.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s7-3">
+            <span class="checklist-label">Ik heb de vis-sprite geselecteerd in de spritelijst.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s7-4">
+            <span class="checklist-label">Ik heb de "herhaal"-lus met de zwemcode gebouwd voor de vis.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s7-5">
+            <span class="checklist-label">Ik heb het groene "willekeurig getal"-blok in het draaiblok gesleept.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 8: Vissen Vangen! -->
+      <div class="step-content-pane" id="step-pane-8">
+        <div class="step-header">
+          <div class="step-tag">Stap 8</div>
+          <h2>Vissen vangen!</h2>
+        </div>
+        <p class="step-intro">
+          De haai en de vis zwemmen nu in het rond, maar ze reageren nog niet op elkaar. We gaan er nu voor zorgen dat de haai de vis kan opeten!
+        </p>
+
+        <div class="instruction-section">
+          <h3>Eet-code voor de vis programmeren</h3>
+          <p class="instruction-text">
+            We moeten controleren of de vis de haai raakt. Als dit zo is, moet de vis <strong>verdwijnen</strong> (alsof hij is opgegeten), een seconde wachten, naar een willekeurige nieuwe plek op het scherm zwemmen, en weer <strong>verschijnen</strong>!
+          </p>
+          <p class="instruction-text">
+            Voeg deze code toe <strong>binnen</strong> de `herhaal`-lus van de vis-sprite, vlak onder het `keer om aan de rand` blok:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <!-- C-loop als ... dan -->
+            <div class="scratch-c-block scratch-control">
+              <div class="scratch-c-top">
+                als <span class="scratch-boolean scratch-sensing">raak ik <span class="scratch-select">Shark</span>?</span> dan
+              </div>
+              <div class="scratch-c-body">
+                <div class="scratch-block scratch-looks">
+                  verdwijn
+                </div>
+                <div class="scratch-block scratch-control">
+                  wacht <span class="scratch-input">1</span> sec.
+                </div>
+                <div class="scratch-block scratch-motion">
+                  ga naar x: <span class="scratch-reporter scratch-operators">willekeurig getal tussen <span class="scratch-input">-240</span> en <span class="scratch-input">240</span></span> y: <span class="scratch-reporter scratch-operators">willekeurig getal tussen <span class="scratch-input">-180</span> en <span class="scratch-input">180</span></span>
+                </div>
+                <div class="scratch-block scratch-looks">
+                  verschijn
+                </div>
+              </div>
+              <div class="scratch-c-bottom"></div>
+            </div>
+          </div>
+          
+          <div class="alert-box alert-warning">
+            <strong>⚠️ Belangrijk!</strong>
+            Omdat de vis kan verdwijnen, moeten we er ook voor zorgen dat hij weer tevoorschijn komt als we het spel opnieuw opstarten. Sleep helemaal aan het begin van de code van de vis (net onder de groene vlag) het blok <strong>verschijn</strong>.
+          </div>
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s8-1">
+            <span class="checklist-label">Ik heb het "als...dan"-blok onderaan in de "herhaal"-lus van de vis geplaatst.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s8-2">
+            <span class="checklist-label">Ik heb het lichtblauwe "raak ik [Shark]?" blok in het vakje van de "als...dan" gezet.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s8-3">
+            <span class="checklist-label">Ik heb de acties (verdwijn, wacht 1 sec, ga naar willekeurige x/y, verschijn) in de "als...dan" geplaatst.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s8-4">
+            <span class="checklist-label">Ik heb het blok "verschijn" helemaal bovenaan aan de startcode (onder de groene vlag) van de vis toegevoegd.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s8-5">
+            <span class="checklist-label">Als mijn haai de vis aanraakt, verdwijnt de vis en duikt hij ergens anders weer op!</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- STAP 9: Score Bijhouden & Uitdaging -->
+      <div class="step-content-pane" id="step-pane-9">
+        <div class="step-header">
+          <div class="step-tag">Stap 9</div>
+          <h2>Score bijhouden &amp; uitdagingen</h2>
+        </div>
+        <p class="step-intro">
+          Je spel werkt nu perfect! Maar we willen natuurlijk ook zien hoeveel vissen de haai heeft gevangen. Daarvoor gaan we een scoreteller maken.
+        </p>
+
+        <div class="instruction-section">
+          <h3>1. De score variabele aanmaken</h3>
+          <p class="instruction-text">
+            Een variabele is een soort onthoud-doosje voor de computer.
+          </p>
+          <ol class="instruction-text" style="padding-left: 20px; margin-bottom: 16px;">
+            <li>Ga naar de categorie <strong>Variabelen</strong> (donkeroranje).</li>
+            <li>Klik bovenaan op de knop <strong>Maak een variabele</strong>.</li>
+            <li>Typ de naam <strong>score</strong> in en klik op <strong>OK</strong>. Nu zie je de score linksboven op het speelveld staan!</li>
+          </ol>
+        </div>
+
+        <div class="instruction-section">
+          <h3>2. De score op 0 zetten bij de start</h3>
+          <p class="instruction-text">
+            We willen dat de score weer op 0 staat als we het spel opnieuw starten. Voeg het `maak score 0` blok toe aan de startcode van de <strong>haai</strong>:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <div class="scratch-block scratch-events scratch-hat">
+              wanneer op 
+              <svg class="scratch-flag-icon" viewBox="0 0 24 24" fill="#5cb85c" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M4 2v20h2v-8h10l1 2h7v-10h-8l-1-2h-11z"/></svg> 
+              wordt geklikt
+            </div>
+            <div class="scratch-block scratch-variables">
+              maak <span class="scratch-select">score</span> 0
+            </div>
+            <div class="scratch-block scratch-motion">
+              maak draaistijl <span class="scratch-select">links-rechts</span>
+            </div>
+            <div class="scratch-block scratch-motion">
+              ga naar x: <span class="scratch-input">0</span> y: <span class="scratch-input">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="instruction-section">
+          <h3>3. Score optellen als de vis wordt gevangen</h3>
+          <p class="instruction-text">
+            Wanneer de haai de vis raakt, moet de score met 1 omhoog gaan. Voeg het `verander score met 1` blok toe inside de `als...dan` lus van de <strong>vis</strong>, vlak boven `verdwijn`:
+          </p>
+
+          <div class="scratch-blocks-container">
+            <!-- inside loop clip -->
+            <div class="scratch-c-block scratch-control">
+              <div class="scratch-c-top">
+                als <span class="scratch-boolean scratch-sensing">raak ik <span class="scratch-select">Shark</span>?</span> dan
+              </div>
+              <div class="scratch-c-body">
+                <div class="scratch-block scratch-variables">
+                  verander <span class="scratch-select">score</span> met <span class="scratch-input">1</span>
+                </div>
+                <div class="scratch-block scratch-looks">
+                  verdwijn
+                </div>
+                <div class="scratch-block scratch-control">
+                  wacht <span class="scratch-input">1</span> sec.
+                </div>
+                <div class="scratch-block scratch-motion">
+                  ga naar x: <span class="scratch-reporter scratch-operators">willekeurig getal tussen <span class="scratch-input">-240</span> en <span class="scratch-input">240</span></span> y: <span class="scratch-reporter scratch-operators">willekeurig getal tussen <span class="scratch-input">-180</span> en <span class="scratch-input">180</span></span>
+                </div>
+                <div class="scratch-block scratch-looks">
+                  verschijn
+                </div>
+              </div>
+              <div class="scratch-c-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-box alert-success">
+          <strong>🏆 Super gedaan! Je spel is af!</strong>
+          Druk op de groene vlag en probeer een zo hoog mogelijke score te halen!
+        </div>
+
+        <div class="instruction-section">
+          <h3>🚀 Extra Uitdagingen</h3>
+          <p class="instruction-text">
+            Wil je jouw spel nog gaver maken? Probeer eens een van deze uitdagingen:
+          </p>
+          <ul class="instruction-text" style="padding-left: 20px;">
+            <li><strong>Geluidseffecten:</strong> Laat de haai een hapgeluid afspelen als hij een vis vangt (gebruik categorie <em>Geluid</em>).</li>
+            <li><strong>Het spel winnen:</strong> Gebruik een `als score > 10` blok om de haai te laten feliciteren of het spel te stoppen met de tekst "Je hebt gewonnen!".</li>
+            <li><strong>Meer vissen:</strong> Klik met de rechtermuisknop op de vis-sprite en kies <em>Dupliceren</em>. Nu heb je twee vissen in je spel met dezelfde code!</li>
+          </ul>
+        </div>
+
+        <div class="checklist-container">
+          <div class="checklist-title">Checklist voor deze stap</div>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s9-1">
+            <span class="checklist-label">Ik heb de variabele "score" aangemaakt in de categorie Variabelen.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s9-2">
+            <span class="checklist-label">Ik heb ingesteld dat de score naar 0 reset bij de start van het spel (in de haai-code).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s9-3">
+            <span class="checklist-label">Ik heb ingesteld dat de score met 1 omhoog gaat als de vis gevangen wordt (in de vis-code).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" data-check-id="s9-4">
+            <span class="checklist-label">Ik heb een hele ronde gespeeld en mijn score werkt naar behoren!</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="navigation-bar">
+        <button class="btn btn-secondary" id="btn-prev" disabled>⬅️ Vorige Stap</button>
+        <button class="btn btn-primary" id="btn-next">Volgende Stap ➡️</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal for Dutch translation instructions -->
+  <div class="modal-overlay" id="modal-nederlands">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-header">
+        <h3>🌐 Scratch omzetten naar het Nederlands</h3>
+      </div>
+      <div class="modal-body">
+        <p>Staat jouw Scratch nog in het Engels? Volg deze stappen om het in het Nederlands te zetten:</p>
+        <ol>
+          <li>Kijk helemaal naar de <strong>menubalk linksboven</strong> op de Scratch-website.</li>
+          <li>Klik op het <strong>wereldbol-icoontje</strong> <span class="globe-icon-demo">🌐</span> dat direct naast het Scratch-logo staat.</li>
+          <li>Er verschijnt een lange lijst met talen. Scroll in deze lijst naar beneden.</li>
+          <li>Zoek naar <strong>Nederlands</strong> en klik erop.</li>
+          <li>Klaar! Alle blokken, namen en menu's staan nu in het Nederlands, net als in deze handleiding.</li>
+        </ol>
+        <div class="alert-box alert-success">
+          <strong>Waarom is dit handig?</strong>
+          In deze handleiding gebruiken we de officiële Nederlandse namen van de blokken. Door Scratch in het Nederlands te zetten, vind je alle blokken makkelijk terug!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
